@@ -2,6 +2,7 @@ from machine import SPI, Pin
 from hx711_pio import *
 #from picozero import pico_led 
 from utime import ticks_ms, ticks_diff, sleep, sleep_ms, localtime
+import urandom
 
 
 pin_OUT = Pin(1, Pin.IN, pull=Pin.PULL_DOWN)
@@ -22,13 +23,9 @@ led = Pin(25, Pin.OUT)
 m = 3.4963E-05
 c = -1.7318E+01
 
-# Create a timestamp string: YYYYMMDD_HHMMSS
-t = localtime()
-timestamp = "{:04d}{:02d}{:02d}_{:02d}{:02d}{:02d}".format(
-    t[0], t[1], t[2], t[3], t[4], t[5]
-)
+rand_num = urandom.getrandbits(16)
 
-FILENAME = "readings_{}.txt".format(timestamp)
+FILENAME = "readings_{}.txt".format(rand_num)
 print("Saving to:", FILENAME)
 
 
